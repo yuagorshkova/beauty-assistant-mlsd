@@ -68,8 +68,14 @@ reports/eda/                  — результаты EDA
 python scripts/evaluation.py --key model_key.csv reviewer1.csv reviewer2.csv reviewer3.json reviewer4.csv
 ```
 
-Прогон в окружении агента с настроенным каталогом и LLM, один идентификатор реплики на строку:
+Прогон в окружении агента с настроенным каталогом и LLM, все диалоги входного набора:
 
 ```bash
-python scripts/replay.py dataset.json cases.txt responses.jsonl --factory src.container:Container
+python scripts/replay.py dataset.json responses.jsonl --factory src.container:Container
+```
+
+Парное сравнение текстового покрытия с архивом основной модели:
+
+```bash
+python scripts/coverage.py dataset.json responses.jsonl archived_cases.json source_metadata.json
 ```
