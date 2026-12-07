@@ -45,7 +45,9 @@ def summarize(key, ballots, model):
         raise ValueError("Expected two ballots for each case with a model response")
     rejects = Counter()
     choices = 0
+    supporters = Counter()
     for case, rows in votes.items():
+        supporters[sum(responses[case] in selected for _, selected in rows)] += 1
         rejects[sum(rejected for rejected, _ in rows)] += 1
         for rejected, selected in rows:
             if rejected == bool(selected):
@@ -54,6 +56,7 @@ def summarize(key, ballots, model):
     print(
         f"Cases: {len(votes)}, zero / one / two rejections: {rejects[0]}/{rejects[1]}/{rejects[2]}"
     )
+    print(f"Cases with one / two votes for the model: {supporters[1]}/{supporters[2]}")
     print(f"Selected model: {choices}/{2 * len(votes)} ballots")
 
 
