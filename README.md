@@ -56,3 +56,26 @@ pyproject.toml / uv.lock       — инструменты и версии зав
 scripts/eda.py                — расчёт агрегатов и графиков
 reports/eda/                  — результаты EDA
 ```
+
+## Сравнение версий и пилот
+
+[Результаты оценки](reports/evaluation/report.md) и
+[подготовка пилота](docs/ml_system_design_doc.md#24-%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BF%D0%B8%D0%BB%D0%BE%D1%82%D0%B0).
+
+Пересчёт по ключу ответов и четырём основным экспертным выгрузкам:
+
+```bash
+python scripts/evaluation.py --key model_key.csv reviewer1.csv reviewer2.csv reviewer3.json reviewer4.csv
+```
+
+Прогон в окружении агента с настроенным каталогом и LLM, все диалоги входного набора:
+
+```bash
+python scripts/replay.py dataset.json responses.jsonl --factory src.container:Container
+```
+
+Парное сравнение текстового покрытия с архивом основной модели:
+
+```bash
+python scripts/coverage.py dataset.json responses.jsonl archived_cases.json source_metadata.json
+```
