@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from math import ceil
 from pathlib import Path
 
 
@@ -39,6 +40,16 @@ def coverage(dataset, replay, archive, metadata):
             if row["category_c0"] == "Подбор и рекомендации":
                 search.append(pair)
     print("Full baseline:", sum(bool(row["answer"].strip()) for row in observed), "/", len(rows))
+    if observed and all("elapsed_seconds" in row for row in observed):
+        durations = sorted(row["elapsed_seconds"] for row in observed)
+        p95 = durations[ceil(0.95 * len(durations)) - 1]
+        errors = sum(bool(row["error"]) for row in observed)
+        possible_successes = sum(
+            bool(row["answer"].strip()) and not row["error"] for row in observed
+        )
+        print(f"Baseline p95: {p95:.2f} s")
+        print(f"Baseline technical errors: {errors}/{len(observed)}")
+        print(f"Baseline SR_turn upper bound: {possible_successes}/{len(observed)}")
     print("Paired:", len(pairs))
     print(
         "Product URLs on search requests (baseline, model, total):",

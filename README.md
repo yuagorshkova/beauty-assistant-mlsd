@@ -74,7 +74,10 @@ python scripts/evaluation.py --key model_key.csv reviewer1.csv reviewer2.csv rev
 python scripts/replay.py dataset.json responses.jsonl --factory src.container:Container
 ```
 
-Парное сравнение текстового покрытия с архивом основной модели:
+Команда сохраняет длительность каждой реплики и исключения. Штатные сообщения о
+техническом сбое можно указать опцией `--failure-response` для каждого точного текста.
+
+Расчёт технических метрик и сравнение текстового покрытия с архивом основной модели:
 
 ```bash
 python scripts/coverage.py dataset.json responses.jsonl archived_cases.json source_metadata.json
