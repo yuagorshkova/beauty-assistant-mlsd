@@ -36,6 +36,18 @@ uv run --locked python scripts/load_test.py
 `LLM_API_KEY`. В этом режиме вопрос и фразы из карточек отправляются указанному сервису.
 [Архитектура и замеры](docs/ml_system_design_doc.md#4-%D0%B2%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B5).
 
+### Замер полного агента
+
+Для стенда с запущенным полным агентом, подключёнными моделью и каталогом:
+
+```bash
+uv run --locked python scripts/agent_load.py --port 18765
+```
+
+Скрипт обращается к локальному процессу полного агента по его HTTP-контракту с контекстом
+страницы и диалога. Порт задаётся при запуске. Для автономной версии выше используйте
+`scripts/load_test.py`.
+
 ## Локальная работа
 
 Нужны Git, Python 3.11+ и [uv](https://docs.astral.sh/uv/getting-started/installation/).
